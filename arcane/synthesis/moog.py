@@ -793,6 +793,7 @@ def read_moog_sum_ewfind(fsummary):
                         'ew': ew
                     }
                 )
+                reading = False
     return pandas.DataFrame.from_dict(results)
 
 def read_moog_sum_abfind(fsummary):
@@ -810,14 +811,15 @@ def read_moog_sum_abfind(fsummary):
                 if line.startswith("average"):
                     reading = False
                     continue
-                wvl = float(line[0:10])
-                moog_species_id = line[10:20].strip()
-                expot = float(line[20:30])
-                loggf = float(line[30:40])
-                ewobs = float(line[40:50])
-                logREWobs = float(line[50:60])
-                abund = float(line[60:70])
-                delavg = float(line[70:80])
+                fields = line.split()
+                wvl = float(fields[0])
+                moog_species_id = fields[1]
+                expot = float(fields[2])
+                loggf = float(fields[3])
+                ewobs = float(fields[4])
+                logREWobs = float(fields[5])
+                abund = float(fields[6])
+                delavg = float(fields[7])
                 results.append(\
                     {
                         "wavelength": wvl,
